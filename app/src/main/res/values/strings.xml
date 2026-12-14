@@ -1,10 +1,15 @@
 <resources>
-    <string name="app_name">DogApp</string>
+    <string name="app_name">dogApp</string>
 
     <!-- HU 0.1 Splash -->
     <string name="splash_title">DogApp</string>
     <string name="splash_icon_description">Logo animado de DogApp</string>
 
     <!-- HU 1.0 Login y Registro -->
-    <string name="login_title">Login y Registro</string>
+    <string name="login_title">DogApp</string>
+    <string name="login_dog_image_description">Cabeza de perro</string>
+    <string name="login_email_hint">Email</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_button">Login</string>
+    <string name="login_register">Regístrate</string>
 </resources>

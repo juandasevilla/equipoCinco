@@ -7,11 +7,11 @@
 
     </data>
 
-    <!-- Criterion 1: dark blue background -->
+    <!-- Criterion 1: dark background, same gray as the HU reference image -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/dark_blue"
+        android:background="@color/dark_gray"
         tools:context=".view.fragment.SplashFragment">
 
         <!-- Criterion 2: animated icon in the center (placeholder icon, to be replaced) -->
@@ -36,6 +36,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
+            android:fontFamily="@font/lilita_one"
             android:text="@string/splash_title"
             android:textColor="@color/white"
             android:textSize="40sp"

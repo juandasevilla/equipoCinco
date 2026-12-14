@@ -3,6 +3,10 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- HU 0.1 Splash -->
-    <color name="dark_blue">#FF0F2442</color>
+    <!-- HU 0.1 Splash and HU 1.0 Login y Registro -->
+    <color name="dark_gray">#FF24292E</color>
+    <color name="field_background">#FF1F2328</color>
+    <color name="field_stroke">#FF3A4047</color>
+    <color name="orange">#FFFF9800</color>
+    <color name="button_text_disabled">#99000000</color>
 </resources>

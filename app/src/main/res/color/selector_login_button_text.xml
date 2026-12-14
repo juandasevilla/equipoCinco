@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Login" text: dark while disabled, white when enabled (HU 1.0 criterion 9) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/button_text_disabled" android:state_enabled="false" />
+    <item android:color="@color/white" />
+</selector>
