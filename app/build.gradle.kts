@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -79,5 +81,15 @@ dependencies {
 
     // Glide (image loading)
     implementation(libs.glide)
+
+    // Hilt (dependency injection)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+
+    // Firebase Authentication (HU 1.0 Login y Registro)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    // await() for Firebase Tasks inside coroutines
+    implementation(libs.kotlinx.coroutines.play.services)
 
 }

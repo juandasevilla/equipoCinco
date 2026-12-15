@@ -24,6 +24,20 @@
         android:id="@+id/loginFragment"
         android:name="com.univalle.dogapp.view.fragment.LoginFragment"
         android:label="fragment_login"
-        tools:layout="@layout/fragment_login" />
+        tools:layout="@layout/fragment_login">
+        <!-- Criteria 10 and 15: after login or register, the login is removed from the back stack -->
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- HU 2.0: Home Administrador de Citas -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.univalle.dogapp.view.fragment.HomeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" />
 
 </navigation>
