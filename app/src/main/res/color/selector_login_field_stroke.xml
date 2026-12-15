@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Login field border: white when focused (HU 1.0 criteria 4 and 5), subtle gray otherwise -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/white" android:state_focused="true" />
+    <item android:color="@color/white" android:state_hovered="true" />
+    <item android:color="@color/field_stroke" />
+</selector>

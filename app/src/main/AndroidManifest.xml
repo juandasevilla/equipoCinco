@@ -2,10 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Needed for REST API calls (Retrofit) -->
+    <!-- Needed for Firebase Authentication and REST API calls (Retrofit) -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".DogApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
