@@ -17,4 +17,7 @@
 
     <!-- HU 2.0 Home Administrador de Citas -->
     <string name="home_title">Home Administrador de Citas</string>
+    <string name="admin_citas_title">Administrador de Citas</string>
+    <string name="new_appointment_title">Nueva Cita</string>
+    <string name="turn_format">#%1$d</string>
 </resources>
