@@ -89,6 +89,7 @@ dependencies {
     // Firebase Authentication (HU 1.0 Login y Registro)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
     // await() for Firebase Tasks inside coroutines
     implementation(libs.kotlinx.coroutines.play.services)
 
