@@ -13,4 +13,7 @@
     <!-- HU 2.0 / HU 3.0 -->
     <color name="pink">#FFF05861</color>
     <color name="hint_gray">#FF8A8A8A</color>
+    <color name="pink_disabled">#80F05861</color>
+    <color name="purple">#FF6200EE</color>
+    <color name="text_disabled">#FFE0E0E0</color>
 </resources>
