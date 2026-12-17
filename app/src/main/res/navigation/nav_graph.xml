@@ -38,6 +38,26 @@
         android:id="@+id/homeFragment"
         android:name="com.univalle.dogapp.view.fragment.HomeFragment"
         android:label="fragment_home"
-        tools:layout="@layout/fragment_home" />
+        tools:layout="@layout/fragment_home">
+        <!-- HU 2.0 criterion 4: pink FAB opens Nueva Cita -->
+        <action
+            android:id="@+id/action_homeFragment_to_newAppointmentFragment"
+            app:destination="@id/newAppointmentFragment" />
+    </fragment>
+
+    <!-- HU 3.0: Nueva Cita -->
+    <fragment
+        android:id="@+id/newAppointmentFragment"
+        android:name="com.univalle.dogapp.view.fragment.NewAppointmentFragment"
+        android:label="fragment_new_appointment"
+        tools:layout="@layout/fragment_new_appointment">
+        <!-- Criterion 10: after saving go to Home; pop the old Home so it is rebuilt
+             with the new appointment and "back" does not return to the form -->
+        <action
+            android:id="@+id/action_newAppointmentFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
 </navigation>

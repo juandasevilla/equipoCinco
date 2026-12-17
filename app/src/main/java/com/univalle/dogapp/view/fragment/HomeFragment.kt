@@ -1,5 +1,7 @@
 package com.univalle.dogapp.view.fragment
 
+import com.univalle.dogapp.R
+import androidx.navigation.fragment.findNavController
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -34,6 +36,7 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setupBackPressHandler()
         setupRecyclerView()
+        setupListeners()
         observeViewModel()
         appointmentViewModel.getListAppointment()
     }
@@ -45,6 +48,13 @@ class HomeFragment : Fragment() {
         }
         binding.rvCitas.layoutManager = LinearLayoutManager(requireContext())
         binding.rvCitas.adapter = adapter
+    }
+
+    // Criterion 4: the pink FAB opens Nueva Cita (HU 3.0)
+    private fun setupListeners() {
+        binding.fabNuevaCita.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_newAppointmentFragment)
+        }
     }
 
     private fun observeViewModel() {

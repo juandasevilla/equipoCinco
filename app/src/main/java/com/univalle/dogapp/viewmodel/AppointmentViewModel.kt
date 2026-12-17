@@ -1,5 +1,7 @@
 package com.univalle.dogapp.viewmodel
 
+import com.univalle.dogapp.utils.Event
+import com.univalle.dogapp.R
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -23,11 +25,49 @@ class AppointmentViewModel @Inject constructor(
     private val _isLoading = MutableLiveData(false)
     val isLoading: LiveData<Boolean> = _isLoading
 
+    // HU 3.0: breeds for the AutoCompleteTextView
+    private val _listBreeds = MutableLiveData<List<String>>()
+    val listBreeds: LiveData<List<String>> = _listBreeds
+
+    // HU 3.0: one-shot event, the appointment was saved -> go to Home
+    private val _appointmentSaved = MutableLiveData<Event<Unit>>()
+    val appointmentSaved: LiveData<Event<Unit>> = _appointmentSaved
+
+    // One-shot error message (string resource id)
+    private val _errorMessage = MutableLiveData<Event<Int>>()
+    val errorMessage: LiveData<Event<Int>> = _errorMessage
+
     fun getListAppointment() {
         viewModelScope.launch {
             _isLoading.value = true
             _listAppointment.value = appointmentRepository.getListAppointment()
             _isLoading.value = false
+        }
+    }
+
+    fun getBreeds() {
+        viewModelScope.launch {
+            val breeds = appointmentRepository.getBreeds()
+            _listBreeds.value = breeds
+            if (breeds.isEmpty()) {
+                _errorMessage.value = Event(R.string.breeds_error)
+            }
+        }
+    }
+
+    /** HU 3.0: gets a random image of the chosen breed and then saves the appointment in Firestore. */
+    fun saveAppointment(appointment: Appointment) {
+        if (_isLoading.value == true) return
+        viewModelScope.launch {
+            _isLoading.value = true
+            val imageUrl = appointmentRepository.getBreedImage(appointment.breed)
+            val isSaved = appointmentRepository.saveAppointment(appointment.copy(imageUrl = imageUrl))
+            _isLoading.value = false
+            if (isSaved) {
+                _appointmentSaved.value = Event(Unit)
+            } else {
+                _errorMessage.value = Event(R.string.save_appointment_error)
+            }
         }
     }
 }
