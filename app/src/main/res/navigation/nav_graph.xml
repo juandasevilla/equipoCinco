@@ -77,6 +77,25 @@
             app:destination="@id/homeFragment"
             app:popUpTo="@id/homeFragment"
             app:popUpToInclusive="true" />
+        <!-- Criterion 5: the edit FAB opens Editar Cita -->
+        <action
+            android:id="@+id/action_detailFragment_to_editAppointmentFragment"
+            app:destination="@id/editAppointmentFragment" />
+    </fragment>
+
+    <!-- HU 5.0: Editar Cita -->
+    <fragment
+        android:id="@+id/editAppointmentFragment"
+        android:name="com.univalle.dogapp.view.fragment.EditAppointmentFragment"
+        android:label="fragment_edit_appointment"
+        tools:layout="@layout/fragment_edit_appointment">
+        <!-- Criterion 8: after editing go to Home; pop Home, Detail and Edit so Home is rebuilt
+             with the edited appointment and "back" does not return to the form -->
+        <action
+            android:id="@+id/action_editAppointmentFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
 </navigation>

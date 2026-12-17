@@ -51,6 +51,16 @@ class AppointmentRepository @Inject constructor(
         }
     }
 
+    // HU 5.0 criterion 8: overwrites appointments/{turn} with the edited data (same turn, same document)
+    suspend fun updateAppointment(appointment: Appointment): Boolean {
+        return try {
+            appointmentsRef.document(appointment.turn.toString()).set(appointment).await()
+            true
+        } catch (e: FirebaseException) {
+            false
+        }
+    }
+
     /**
      * HU 3.0 criterion 10: saves the appointment with the next turn.
      * The transaction reads the counter, adds 1, saves it and creates appointments/{turn},

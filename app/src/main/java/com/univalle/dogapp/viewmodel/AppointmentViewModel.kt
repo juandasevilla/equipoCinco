@@ -41,6 +41,10 @@ class AppointmentViewModel @Inject constructor(
     private val _appointmentDeleted = MutableLiveData<Event<Unit>>()
     val appointmentDeleted: LiveData<Event<Unit>> = _appointmentDeleted
 
+    // HU 5.0: one-shot event, the appointment was updated -> go to Home
+    private val _appointmentUpdated = MutableLiveData<Event<Unit>>()
+    val appointmentUpdated: LiveData<Event<Unit>> = _appointmentUpdated
+
     // One-shot error message (string resource id)
     private val _errorMessage = MutableLiveData<Event<Int>>()
     val errorMessage: LiveData<Event<Int>> = _errorMessage
@@ -104,6 +108,30 @@ class AppointmentViewModel @Inject constructor(
                 _appointmentDeleted.value = Event(Unit)
             } else {
                 _errorMessage.value = Event(R.string.delete_appointment_error)
+            }
+        }
+    }
+
+    /**
+     * HU 5.0: updates the appointment in Firestore. It asks the Dog API for a new image only
+     * when the breed changed (or the appointment had no image); otherwise it keeps the current one.
+     */
+    fun updateAppointment(original: Appointment, edited: Appointment) {
+        if (_isLoading.value == true) return
+        viewModelScope.launch {
+            _isLoading.value = true
+            val breedChanged = !edited.breed.equals(original.breed, ignoreCase = true)
+            val imageUrl = if (breedChanged || original.imageUrl.isEmpty()) {
+                appointmentRepository.getBreedImage(edited.breed)
+            } else {
+                original.imageUrl
+            }
+            val isUpdated = appointmentRepository.updateAppointment(edited.copy(imageUrl = imageUrl))
+            _isLoading.value = false
+            if (isUpdated) {
+                _appointmentUpdated.value = Event(Unit)
+            } else {
+                _errorMessage.value = Event(R.string.update_appointment_error)
             }
         }
     }

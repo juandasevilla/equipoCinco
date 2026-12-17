@@ -48,4 +48,9 @@
     <string name="edit_appointment">Editar cita</string>
     <string name="load_appointment_error">No se pudo cargar la cita. Revisa tu conexión a internet</string>
     <string name="delete_appointment_error">No se pudo eliminar la cita. Revisa tu conexión a internet</string>
+
+    <!-- HU 5.0 Editar Cita -->
+    <string name="edit_appointment_title">Editar Cita</string>
+    <string name="edit_appointment_button">Editar Cita</string>
+    <string name="update_appointment_error">No se pudo editar la cita. Revisa tu conexión a internet</string>
 </resources>
