@@ -31,6 +31,26 @@ class AppointmentRepository @Inject constructor(
         }
     }
 
+    // HU 4.0 criterion 6: one appointment read from Firestore by its turn (document id). Null if it fails.
+    suspend fun getAppointment(turn: Long): Appointment? {
+        return try {
+            appointmentsRef.document(turn.toString()).get().await()
+                .toObject(Appointment::class.java)
+        } catch (e: FirebaseException) {
+            null
+        }
+    }
+
+    // HU 4.0 criterion 4: deletes appointments/{turn}. The counter is not touched, so the turn is never reused.
+    suspend fun deleteAppointment(turn: Long): Boolean {
+        return try {
+            appointmentsRef.document(turn.toString()).delete().await()
+            true
+        } catch (e: FirebaseException) {
+            false
+        }
+    }
+
     /**
      * HU 3.0 criterion 10: saves the appointment with the next turn.
      * The transaction reads the counter, adds 1, saves it and creates appointments/{turn},
