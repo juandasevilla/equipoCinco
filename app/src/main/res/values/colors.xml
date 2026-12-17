@@ -16,4 +16,7 @@
     <color name="pink_disabled">#80F05861</color>
     <color name="purple">#FF6200EE</color>
     <color name="text_disabled">#FFE0E0E0</color>
+
+    <!-- HU 4.0 Detalle de la Cita -->
+    <color name="dark_blue">#FF1E293B</color>
 </resources>

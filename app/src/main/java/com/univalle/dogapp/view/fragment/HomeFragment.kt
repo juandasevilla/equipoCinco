@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.univalle.dogapp.databinding.FragmentHomeBinding
+import com.univalle.dogapp.utils.Constants.ARG_APPOINTMENT_TURN
 import com.univalle.dogapp.view.adapter.AppointmentAdapter
 import com.univalle.dogapp.viewmodel.AppointmentViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -41,10 +42,14 @@ class HomeFragment : Fragment() {
         appointmentViewModel.getListAppointment()
     }
 
-    // Criteria 3 and 5: list of appointments; the click opens the detail (navigation added in HU 4.0)
+    // Criteria 3 and 5: list of appointments; the click opens the detail (HU 4.0) with the turn,
+    // and the detail reads the appointment from Firestore
     private fun setupRecyclerView() {
         adapter = AppointmentAdapter(emptyList()) { appointment ->
-            // HU 4.0: navigate to the detail with this appointment
+            val bundle = Bundle().apply {
+                putLong(ARG_APPOINTMENT_TURN, appointment.turn)
+            }
+            findNavController().navigate(R.id.action_homeFragment_to_detailFragment, bundle)
         }
         binding.rvCitas.layoutManager = LinearLayoutManager(requireContext())
         binding.rvCitas.adapter = adapter

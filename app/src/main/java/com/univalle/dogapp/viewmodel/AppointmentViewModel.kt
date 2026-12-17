@@ -33,6 +33,14 @@ class AppointmentViewModel @Inject constructor(
     private val _appointmentSaved = MutableLiveData<Event<Unit>>()
     val appointmentSaved: LiveData<Event<Unit>> = _appointmentSaved
 
+    // HU 4.0: the selected appointment, read from Firestore
+    private val _appointment = MutableLiveData<Appointment>()
+    val appointment: LiveData<Appointment> = _appointment
+
+    // HU 4.0: one-shot event, the appointment was deleted -> go to Home
+    private val _appointmentDeleted = MutableLiveData<Event<Unit>>()
+    val appointmentDeleted: LiveData<Event<Unit>> = _appointmentDeleted
+
     // One-shot error message (string resource id)
     private val _errorMessage = MutableLiveData<Event<Int>>()
     val errorMessage: LiveData<Event<Int>> = _errorMessage
@@ -67,6 +75,35 @@ class AppointmentViewModel @Inject constructor(
                 _appointmentSaved.value = Event(Unit)
             } else {
                 _errorMessage.value = Event(R.string.save_appointment_error)
+            }
+        }
+    }
+
+    /** HU 4.0: loads the appointment from Firestore, so the detail always shows the saved data. */
+    fun getAppointment(turn: Long) {
+        viewModelScope.launch {
+            _isLoading.value = true
+            val appointment = appointmentRepository.getAppointment(turn)
+            _isLoading.value = false
+            if (appointment != null) {
+                _appointment.value = appointment
+            } else {
+                _errorMessage.value = Event(R.string.load_appointment_error)
+            }
+        }
+    }
+
+    /** HU 4.0: deletes the appointment from Firestore and then goes back to Home. */
+    fun deleteAppointment(turn: Long) {
+        if (_isLoading.value == true) return
+        viewModelScope.launch {
+            _isLoading.value = true
+            val isDeleted = appointmentRepository.deleteAppointment(turn)
+            _isLoading.value = false
+            if (isDeleted) {
+                _appointmentDeleted.value = Event(Unit)
+            } else {
+                _errorMessage.value = Event(R.string.delete_appointment_error)
             }
         }
     }

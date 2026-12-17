@@ -40,4 +40,12 @@
         <item>Tiene garrapatas</item>
         <item>Bota demasiado pelo</item>
     </string-array>
+
+    <!-- HU 4.0 Detalle de la Cita -->
+    <string name="label_owner">Propietario</string>
+    <string name="label_phone">Teléfono</string>
+    <string name="delete_appointment">Eliminar cita</string>
+    <string name="edit_appointment">Editar cita</string>
+    <string name="load_appointment_error">No se pudo cargar la cita. Revisa tu conexión a internet</string>
+    <string name="delete_appointment_error">No se pudo eliminar la cita. Revisa tu conexión a internet</string>
 </resources>

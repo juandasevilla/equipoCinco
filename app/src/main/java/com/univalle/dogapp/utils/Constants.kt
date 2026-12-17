@@ -8,6 +8,9 @@ object Constants {
     const val COLLECTION_APPOINTMENTS: String = "appointments"
     const val FIELD_TURN: String = "turn"
 
+    // Navigation argument (HU 4.0): turn of the selected appointment = its Firestore document id
+    const val ARG_APPOINTMENT_TURN: String = "turn"
+
     // Turn counter (HU 3.0): counters/appointments { lastTurn }
     const val COLLECTION_COUNTERS: String = "counters"
     const val DOC_APPOINTMENTS_COUNTER: String = "appointments"
