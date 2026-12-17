@@ -1,6 +1,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme: no toolbar (NoActionBar); each screen draws its own. -->
-    <style name="Base.Theme.DogApp" parent="Theme.Material3.DayNight.NoActionBar" />
+    <!-- Base application theme: no toolbar (NoActionBar); each screen draws its own.
+         Dark gray window so the system bar areas match the login (HU 1.0 criterion 1). -->
+    <style name="Base.Theme.DogApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/dark_gray</item>
+        <!-- Light system bar icons because the background is dark -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
 
     <style name="Theme.DogApp" parent="Base.Theme.DogApp" />
 </resources>

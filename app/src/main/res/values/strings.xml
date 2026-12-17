@@ -1,3 +1,56 @@
 <resources>
-    <string name="app_name">DogApp</string>
+    <string name="app_name">dogApp</string>
+
+    <!-- HU 0.1 Splash -->
+    <string name="splash_title">DogApp</string>
+    <string name="splash_icon_description">Logo animado de DogApp</string>
+
+    <!-- HU 1.0 Login y Registro -->
+    <string name="login_title">DogApp</string>
+    <string name="login_dog_image_description">Cabeza de perro</string>
+    <string name="login_email_hint">Email</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_button">Login</string>
+    <string name="login_register">Regístrate</string>
+    <string name="login_error">Login incorrecto</string>
+    <string name="register_error">Error en el registro</string>
+
+    <!-- HU 2.0 Home Administrador de Citas -->
+    <string name="home_title">Home Administrador de Citas</string>
+    <string name="admin_citas_title">Administrador de Citas</string>
+    <string name="new_appointment_title">Nueva Cita</string>
+    <string name="turn_format">#%1$d</string>
+
+    <!-- HU 3.0 Nueva Cita -->
+    <string name="back_description">Volver</string>
+    <string name="hint_pet_name">Nombre de la Mascota</string>
+    <string name="hint_breed">Raza</string>
+    <string name="hint_owner_name">Nombre del Propietario</string>
+    <string name="hint_phone">Teléfono</string>
+    <string name="save_appointment">Guardar Cita</string>
+    <string name="select_symptom">Selecciona un síntoma</string>
+    <string name="breeds_error">No se pudieron cargar las razas. Revisa tu conexión a internet</string>
+    <string name="save_appointment_error">No se pudo guardar la cita. Revisa tu conexión a internet</string>
+    <string-array name="symptoms">
+        <item>Síntomas</item>
+        <item>Solo duerme</item>
+        <item>No come</item>
+        <item>Fractura extremidad</item>
+        <item>Tiene pulgas</item>
+        <item>Tiene garrapatas</item>
+        <item>Bota demasiado pelo</item>
+    </string-array>
+
+    <!-- HU 4.0 Detalle de la Cita -->
+    <string name="label_owner">Propietario</string>
+    <string name="label_phone">Teléfono</string>
+    <string name="delete_appointment">Eliminar cita</string>
+    <string name="edit_appointment">Editar cita</string>
+    <string name="load_appointment_error">No se pudo cargar la cita. Revisa tu conexión a internet</string>
+    <string name="delete_appointment_error">No se pudo eliminar la cita. Revisa tu conexión a internet</string>
+
+    <!-- HU 5.0 Editar Cita -->
+    <string name="edit_appointment_title">Editar Cita</string>
+    <string name="edit_appointment_button">Editar Cita</string>
+    <string name="update_appointment_error">No se pudo editar la cita. Revisa tu conexión a internet</string>
 </resources>
