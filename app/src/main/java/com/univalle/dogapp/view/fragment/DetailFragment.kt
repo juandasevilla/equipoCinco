@@ -56,7 +56,13 @@ class DetailFragment : Fragment() {
         binding.fabDelete.setOnClickListener {
             appointmentViewModel.deleteAppointment(turn)
         }
-        // Criterion 5: the edit FAB opens HU 5.0 Editar Cita (added in that HU)
+        // Criterion 5: the edit FAB opens HU 5.0 Editar Cita with the same turn
+        binding.fabEdit.setOnClickListener {
+            val bundle = Bundle().apply {
+                putLong(ARG_APPOINTMENT_TURN, turn)
+            }
+            findNavController().navigate(R.id.action_detailFragment_to_editAppointmentFragment, bundle)
+        }
     }
 
     private fun observeViewModel() {
