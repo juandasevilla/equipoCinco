@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.google.services)
+    jacoco
 }
 
 android {
@@ -26,6 +27,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Records which lines the unit tests run (JaCoCo), used by jacocoTestReport
+            enableUnitTestCoverage = true
+        }
         release {
             optimization {
                 enable = false
@@ -36,6 +41,47 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    testCoverage {
+        jacocoVersion = libs.versions.jacoco.get()
+    }
+    testOptions {
+        // Android classes used indirectly (e.g. by Firebase) return default values instead of failing
+        unitTests.isReturnDefaultValues = true
+    }
+}
+
+jacoco {
+    toolVersion = libs.versions.jacoco.get()
+}
+
+/**
+ * Unit test coverage report: ./gradlew :app:jacocoTestReport
+ * HTML: app/build/reports/jacoco/jacocoTestReport/html/index.html
+ * Like the teacher's jacoco.gradle, it only counts the testable logic (ViewModels and
+ * Repositories): views, DI, models, utils, the API interface and generated code are excluded.
+ */
+tasks.register<JacocoReport>("jacocoTestReport") {
+    group = "verification"
+    dependsOn("testDebugUnitTest")
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+    val excludedClasses = listOf(
+        "**/di/**", "**/view/**", "**/data/**", "**/model/**", "**/utils/**", "**/webservice/**",
+        "**/databinding/**", "**/DogApp*", "**/Hilt_*", "**/*_HiltModules*", "**/*_Factory*",
+        "**/*_MembersInjector*", "**/BuildConfig*", "**/R.class", "**/R$*.class", "**/BR.class",
+        "**/DataBinderMapperImpl*", "**/DataBindingTriggerClass*"
+    )
+    classDirectories.setFrom(
+        fileTree(layout.buildDirectory.dir("intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes")) {
+            exclude(excludedClasses)
+        }
+    )
+    sourceDirectories.setFrom(files("src/main/java"))
+    executionData.setFrom(
+        layout.buildDirectory.file("outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec")
+    )
 }
 
 dependencies {
@@ -45,6 +91,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
     testImplementation(libs.junit)
+    testImplementation(libs.mockito.core)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.androidx.arch.core.testing)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     // Navigation Component
