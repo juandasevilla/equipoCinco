@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.AnimationUtils
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -33,13 +32,11 @@ class SplashFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         hideSystemBars()
-        startIconAnimation()
         observeViewModel()
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        binding.ivSplashIcon.clearAnimation()
         showSystemBars()
     }
 
@@ -53,12 +50,6 @@ class SplashFragment : Fragment() {
     private fun showSystemBars() {
         WindowCompat.getInsetsController(requireActivity().window, requireActivity().window.decorView)
             .show(WindowInsetsCompat.Type.systemBars())
-    }
-
-    // Criterion 2: animated icon in the center
-    private fun startIconAnimation() {
-        val pulse = AnimationUtils.loadAnimation(requireContext(), R.anim.splash_icon_pulse)
-        binding.ivSplashIcon.startAnimation(pulse)
     }
 
     private fun observeViewModel() {

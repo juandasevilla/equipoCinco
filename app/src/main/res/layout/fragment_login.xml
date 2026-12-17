@@ -21,21 +21,21 @@
             android:layout_height="wrap_content"
             android:paddingBottom="24dp">
 
-            <!-- Criterion 2: dog head at the top right. It is a vector and its width is a
-                 percentage of the screen, so it adapts to any size and density. -->
+            <!-- Criterion 2: dog head at the top right, flush with the top and right edges (ear cut
+                 by the screen edge, like the HU). Transparent PNG whose width is a percentage of
+                 the screen and whose ratio matches the image, so it adapts to any size. -->
             <ImageView
                 android:id="@+id/ivDogHead"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                android:adjustViewBounds="true"
                 android:contentDescription="@string/login_dog_image_description"
-                android:scaleType="fitEnd"
+                android:scaleType="fitXY"
                 android:src="@drawable/dog_head"
-                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintDimensionRatio="480:621"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintWidth_max="320dp"
-                app:layout_constraintWidth_percent="0.55" />
+                app:layout_constraintWidth_max="240dp"
+                app:layout_constraintWidth_percent="0.38" />
 
             <!-- Criterion 3: "DogApp" title, white, bold, centered, external font (Lilita One) -->
             <TextView
